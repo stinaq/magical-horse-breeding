@@ -1,1 +1,13 @@
-# magical-horse-breeding
+# Magical Horse Breeding
+
+A NeoForge mod for Minecraft Java Edition 26.3: breed horses with real equine coat-colour genetics.
+
+## Build and run
+
+Needs a JDK 25 (e.g. `brew install --cask temurin@25`).
+
+- `./gradlew build`: build everything and run the engine tests.
+- `./gradlew :coat-colour-genetics-engine:test`: run only the genetics engine tests.
+- `./gradlew :mod:runClient`: launch Minecraft with the mod loaded.
+
+The mod jar is `mod/build/libs/magical-horse-breeding-<version>.jar`, with the engine bundled inside.
