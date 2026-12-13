@@ -32,12 +32,27 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+
+    // Starts Minecraft's server side and loads the mod before the JUnit tests run. Needs no window or EULA.
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
 dependencies {
     implementation project(':coat-colour-genetics-engine')
     // Bundle the engine inside the mod jar so players install one file.
     jarJar(project(':coat-colour-genetics-engine'))
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation "org.assertj:assertj-core:${assertj_version}"
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 // Fill in ${...} placeholders in neoforge.mods.toml from gradle.properties.
