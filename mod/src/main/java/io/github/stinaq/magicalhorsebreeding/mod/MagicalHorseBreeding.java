@@ -14,6 +14,7 @@ public final class MagicalHorseBreeding {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public MagicalHorseBreeding(IEventBus modEventBus) {
+        HorseGenotypes.register(modEventBus);
         LOGGER.info("Magical Horse Breeding loaded");
     }
 }
