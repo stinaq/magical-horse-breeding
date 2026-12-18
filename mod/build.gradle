@@ -11,8 +11,33 @@ base {
     archivesName = 'magical-horse-breeding'
 }
 
+sourceSets {
+    // Game tests: they run in a live world on a headless server and are never part of the mod jar.
+    gametest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gametest
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        // The mod plus its game tests, loaded as one mod.
+        gametest {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
+    }
 
     runs {
         client {
@@ -22,14 +47,14 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        // Runs every game test, then exits with the number of failed tests.
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            loadedMods = [mods.gametest]
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
         }
     }
 
@@ -53,6 +78,10 @@ dependencies {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('runGameTestServer')
 }
 
 // Fill in ${...} placeholders in neoforge.mods.toml from gradle.properties.
