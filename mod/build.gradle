@@ -62,6 +62,8 @@ neoForge {
     unitTest {
         enable()
         testedMod = mods."${mod_id}"
+        // Without this it also loads the gametest mod, which has the same classes under the same mod ID.
+        loadedMods = [mods."${mod_id}"]
     }
 }
 
