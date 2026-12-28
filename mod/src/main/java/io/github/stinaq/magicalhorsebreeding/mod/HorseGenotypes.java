@@ -43,8 +43,10 @@ final class HorseGenotypes {
         return horse.getData(GENOTYPE);
     }
 
+    /** Gives the horse a Genotype and makes it show the matching Coat Colour. */
     static void set(Horse horse, Genotype genotype) {
         horse.setData(GENOTYPE, genotype);
+        HorseCoatColours.show(horse, genotype.coatColour());
     }
 
     /** Fires once vanilla has made the Foal, before it joins the world. Mules aren't horses, so they get no Genotype. */
@@ -58,11 +60,14 @@ final class HorseGenotypes {
         }
     }
 
-    /** Covers every horse that has no Genotype yet, including those saved before the mod was installed. */
+    /**
+     * Covers every horse that has no Genotype yet, including those saved before the mod was installed. Vanilla picks a
+     * new horse's look before this event, so this is also where the Coat Colour replaces it.
+     */
     private static void onJoinLevel(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.getEntity() instanceof Horse horse) {
-            // Attaches the default Genotype if the horse has none.
-            horse.getData(GENOTYPE);
+            // Reading the Genotype attaches the default one if the horse has none.
+            set(horse, of(horse));
         }
     }
 }

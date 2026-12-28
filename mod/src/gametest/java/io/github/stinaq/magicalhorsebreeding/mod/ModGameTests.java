@@ -23,7 +23,14 @@ final class ModGameTests {
             "new_horse_is_saved_with_a_genotype", HorseGenotypeGameTests::newHorseIsSavedWithAGenotype,
             "horse_keeps_its_genotype_when_reloaded", HorseGenotypeGameTests::horseKeepsItsGenotypeWhenReloaded,
             "foal_inherits_from_both_parents", HorseGenotypeGameTests::foalInheritsFromBothParents,
-            "horse_and_donkey_still_have_a_mule", HorseGenotypeGameTests::horseAndDonkeyStillHaveAMule);
+            "horse_and_donkey_still_have_a_mule", HorseGenotypeGameTests::horseAndDonkeyStillHaveAMule,
+            "horse_shows_its_coat_colour", CoatColourGameTests::horseShowsItsCoatColour,
+            "new_horse_shows_its_coat_colour", CoatColourGameTests::newHorseShowsItsCoatColour,
+            "horse_saved_with_a_vanilla_look_shows_its_coat_colour",
+                    CoatColourGameTests::horseSavedWithAVanillaLookShowsItsCoatColour,
+            "genotype_command_prints_a_horses_genotype", GenotypeCommandGameTests::printsAHorsesGenotype,
+            "genotype_command_rejects_other_animals", GenotypeCommandGameTests::rejectsOtherAnimals,
+            "genotype_command_needs_an_operator", GenotypeCommandGameTests::needsAnOperator);
 
     /** One block of empty space, which ships with Minecraft. */
     private static final Identifier EMPTY_STRUCTURE = Identifier.withDefaultNamespace("empty");
