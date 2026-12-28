@@ -15,6 +15,7 @@ public final class MagicalHorseBreeding {
 
     public MagicalHorseBreeding(IEventBus modEventBus) {
         HorseGenotypes.register(modEventBus);
+        GenotypeCommand.register();
         LOGGER.info("Magical Horse Breeding loaded");
     }
 }
