@@ -13,7 +13,7 @@ Local `main` and the branch already checked out are often stale or already merge
 
 ## Commits
 
-Always write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) format: `<type>(<optional scope>): <description>`, e.g. `feat(breeding): add foal trait inheritance`. Use the standard types (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`) and mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
+Always write commit messages in [Conventional Commits](https://www.conventionalcommits.org/) format, with a unicorn emoji opening the description: `<type>(<optional scope>): 🦄 <description>`, e.g. `feat(breeding): 🦄 add foal trait inheritance`. Pull request titles use the same format, because a squash merge turns the title into the commit message on `main`. Use the standard types (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`) and mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
 
 Group commits by content, not by when the change was made:
 
