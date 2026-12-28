@@ -21,5 +21,5 @@ jobs:
         with:
           # The open-source cache. The default provider is proprietary.
           cache-provider: basic
-      # Runs the engine tests, checks headlessly that NeoForge loads the mod, and builds the mod jar.
+      # Runs the engine tests, the mod tests and the headless game tests, and builds the mod jar.
       - run: ./gradlew build
